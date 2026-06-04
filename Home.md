@@ -8,7 +8,6 @@ Watchtower is an observability dashboard where you can monitor analytics regardi
 
 ## Overview
 * [[Home]]
-* [[Project Vision]]
 
 ## Getting Started
 * [[Installation]]
