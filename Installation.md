@@ -1,4 +1,4 @@
-### Installation
+### SDK Installation
 **WIP**
 ### Setup
 #### Step 1 - Register your Project
