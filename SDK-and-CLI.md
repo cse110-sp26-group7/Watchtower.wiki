@@ -40,37 +40,24 @@ Add this button to your html file to test your dashboard
  
 Command line interface for interacting with WatchTower. Used in CI/CD pipelines and by power users.
  
-#### Installation
- 
-```sh
-npm install @watchtower7/cli
-```
- 
-#### Setup
- 
-**1. Login**
+#### Step 1 - Login
 ```sh
 npx watchtower login
 ```
 Opens a browser login prompt.
  
-**2. Create a project**
+#### Step 2 - Create a Project
 ```sh
 npx watchtower create
 ```
 Outputs a unique `PROJECT_ID`. Store this as `WT_PROJECT_ID` in your environment variables or CI secrets.
  
-#### Usage
- 
-##### Deploy
- 
+#### Step 3 - Wire Up Deploys in CI
 Notifies WatchTower that your project was deployed. Requires `WT_PROJECT_ID`.
  
 ```sh
 npx watchtower deploy --environment <env> --gitSha <sha> --projectId <projectId>
 ```
- 
-#### Flags
  
 | Flag | Short | Required | Description |
 |---|---|---|---|
@@ -79,25 +66,10 @@ npx watchtower deploy --environment <env> --gitSha <sha> --projectId <projectId>
 | `--projectId <projectId>` | `-p` | true | Your WatchTower project ID (e.g. `wt_abcdabcd`) |
 | `--set-version <version>` | `-V` | false | SemVer tag for this release (e.g. `v1.2.0`) |
  
-#### Example — GitHub Actions
- 
+Example — GitHub Actions:
 ```yaml
 - name: Notify WatchTower
   run: npx watchtower deploy --environment prod --gitSha $GITHUB_SHA --projectId ${{ secrets.WT_PROJECT_ID }}
 ```
- 
 For tagged releases, add `--set-version ${{ github.ref_name }}`.
- 
-#### Logout
- 
-```sh
-npx watchtower logout
-```
- 
-#### Global Flags
- 
-| Flag | Short | Description |
-|---|---|---|
-| `--help <subcommand>` | `-h` | Prints help for the given subcommand, or general help if none specified |
-| `--version` | `-v` | Prints the CLI version |
  
