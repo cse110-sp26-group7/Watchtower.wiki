@@ -2,7 +2,7 @@
 **WIP**
 ### Setup
 #### Step 1 - Register your Project
-Create an account. After that you will have a ProjectId
+Dashboard accounts are seeded by the team (no self-serve signup). Ask in the team channel to get a `project_id` for your app.
 
 #### Step 2 - Install SDK
 Add the Watchtower SDK to your html file with the following script
