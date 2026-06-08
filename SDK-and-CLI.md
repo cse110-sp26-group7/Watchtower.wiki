@@ -1,4 +1,4 @@
-**SDK Setup**
+# SDK Setup
 
 #### Step 1 - Register your Project
 Dashboard accounts are seeded by the team (no self-serve signup). Ask in the team channel to get a `project_id` for your app.
@@ -36,7 +36,7 @@ Add this button to your html file to test your dashboard
 ```
 ***
 
-**WatchTower CLI**
+# WatchTower CLI
  
 Command line interface for interacting with WatchTower. Used in CI/CD pipelines and by power users.
  
