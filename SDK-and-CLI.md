@@ -35,3 +35,69 @@ Add this button to your html file to test your dashboard
 </script>
 ```
 ***
+
+**WatchTower CLI**
+ 
+Command line interface for interacting with WatchTower. Used in CI/CD pipelines and by power users.
+ 
+#### Installation
+ 
+```sh
+npm install @watchtower7/cli
+```
+ 
+#### Setup
+ 
+**1. Login**
+```sh
+npx watchtower login
+```
+Opens a browser login prompt.
+ 
+**2. Create a project**
+```sh
+npx watchtower create
+```
+Outputs a unique `PROJECT_ID`. Store this as `WT_PROJECT_ID` in your environment variables or CI secrets.
+ 
+#### Usage
+ 
+##### Deploy
+ 
+Notifies WatchTower that your project was deployed. Requires `WT_PROJECT_ID`.
+ 
+```sh
+npx watchtower deploy --environment <env> --gitSha <sha> --projectId <projectId>
+```
+ 
+#### Flags
+ 
+| Flag | Short | Required | Description |
+|---|---|---|---|
+| `--environment <environment>` | `-e` | true | Deployment environment (`prod`, `staging`, `dev`) |
+| `--gitSha <gitSha>` | `-s` | true | Release identifier (git SHA) |
+| `--projectId <projectId>` | `-p` | true | Your WatchTower project ID (e.g. `wt_abcdabcd`) |
+| `--set-version <version>` | `-V` | false | SemVer tag for this release (e.g. `v1.2.0`) |
+ 
+#### Example — GitHub Actions
+ 
+```yaml
+- name: Notify WatchTower
+  run: npx watchtower deploy --environment prod --gitSha $GITHUB_SHA --projectId ${{ secrets.WT_PROJECT_ID }}
+```
+ 
+For tagged releases, add `--set-version ${{ github.ref_name }}`.
+ 
+#### Logout
+ 
+```sh
+npx watchtower logout
+```
+ 
+#### Global Flags
+ 
+| Flag | Short | Description |
+|---|---|---|
+| `--help <subcommand>` | `-h` | Prints help for the given subcommand, or general help if none specified |
+| `--version` | `-v` | Prints the CLI version |
+ 
